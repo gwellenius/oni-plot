@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ONI Charts</title>
+<title>RONI Charts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -17,7 +17,7 @@
 :root[data-theme="dark"] {
   --bg: #1a1a19; --fg: #f0efec; --fg-2: #c3c2b7; --fg-3: #8f8e86; --line: #2c2c2a; --card: #242422; --accent: #3987e5; color-scheme: dark }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 56px; display: grid; gap: 24px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 56px; display: grid; gap: 24px; }
 .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); }
 h1 { font-size: 28px; font-weight: 600; margin: 8px 0 0; line-height: 1.2; }
 .lede { color: var(--fg-2); margin: 0; }
@@ -29,31 +29,48 @@ a.card h2 { font-size: 17px; font-weight: 600; margin: 0 0 4px; color: var(--acc
 a.card p { margin: 0; color: var(--fg-2); font-size: 14px; }
 footer { color: var(--fg-3); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
 footer a { color: var(--fg-2); }
+/* SITE-NAV-CSS */
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--grid, var(--line)); }
+.site-nav a { color: var(--fg-2); text-decoration: none; padding: 5px 10px; border-radius: 6px; }
+.site-nav a:hover { color: var(--fg); background: var(--chip, var(--line)); }
+.site-nav a[aria-current="page"] { color: var(--fg); background: var(--chip, var(--line)); font-weight: 600; }
+.site-nav a:focus-visible { outline: 2px solid var(--s3, var(--accent, #2a78d6)); outline-offset: 2px; }
+/* /SITE-NAV-CSS */
 </style>
 </head><body>
 <div class="wrap">
+  <nav class="site-nav" aria-label="Charts">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="oni-time-series.html">RONI over time</a>
+    <a href="el-nino-events-compared.html">El Niño events compared</a>
+  </nav>
+
   <header>
-    <div class="eyebrow">NOAA CPC Oceanic Niño Index</div>
-    <h1>Oceanic Niño Index charts</h1>
-    <p class="lede">Interactive charts of the Oceanic Niño Index (ONI), NOAA's main measure of El Niño and La Niña, from 1950 to the latest season.</p>
+    <div class="eyebrow">NOAA CPC Relative Oceanic Niño Index</div>
+    <h1>Relative Oceanic Niño Index charts</h1>
+    <p class="lede">Interactive charts of the Relative Oceanic Niño Index (RONI), the measure NOAA now uses to monitor El Niño and La Niña, from 1950 to the latest season. RONI removes tropics-wide ocean warming, so recent events can be compared fairly with earlier ones.</p>
   </header>
 
   <div class="cards">
     <a class="card" href="oni-time-series.html">
-      <h2>The ONI over time, 1950–2026</h2>
+      <h2>The RONI over time, 1950–2026</h2>
       <p>Every season since 1950, with El Niño episodes in red and La Niña episodes in blue.</p>
     </a>
     <a class="card" href="el-nino-events-compared.html">
       <h2>El Niño events compared</h2>
-      <p>Each El Niño episode drawn on a shared time axis, so the current event can be compared with 1997–98, 2015–16 and 2023–24.</p>
+      <p>Each El Niño episode drawn on a shared time axis, so the current event can be compared with 1997–98, 2015–16 and 2023–24. Switch between RONI and the traditional ONI to see how much tropics-wide warming changes the picture.</p>
+    </a>
+    <a class="card" href="roni_data.csv">
+      <h2>Download the RONI data (CSV)</h2>
+      <p>The seasonal RONI values used in both charts.</p>
     </a>
     <a class="card" href="oni_data.csv">
-      <h2>Download the data (CSV)</h2>
-      <p>The seasonal ONI values used in both charts.</p>
+      <h2>Download the ONI data (CSV)</h2>
+      <p>The seasonal values of the traditional index, used for comparison in the El Niño events chart.</p>
     </a>
   </div>
 
   <footer>Greg Wellenius · BUSPH Center for Climate and Health · wellenius@bu.edu<br>
-  Data: <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/">NOAA CPC ONI v6</a>, through August–October 2026, downloaded 7 November 2026.</footer>
+  Data: <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/">NOAA CPC RONI</a> and <a href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt">ONI</a>, through September–November 2026, downloaded 3 December 2026.</footer>
 </div>
 </body></html>
